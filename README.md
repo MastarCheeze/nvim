@@ -1,5 +1,5 @@
 # nvim
 
-My personal neovim config.
+My personal Neovim setup.
 
 ![](nice-screenshot.png)
