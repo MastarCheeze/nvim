@@ -18,10 +18,6 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = { { import = "plugins" } },
-  install = {
-    missing = true,
-    colorscheme = { "habamax" },
-  },
   checker = { enabled = true }, -- automatically check for plugin updates
   change_detection = { notify = false },
   performance = {

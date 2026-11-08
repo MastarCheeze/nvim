@@ -4,6 +4,7 @@ local o = vim.opt
 o.confirm = true -- ask to save unsaved buffers before quitting
 o.splitright = true
 o.splitbelow = true
+o.winborder = "none"
 
 -- Gutter
 o.number = true
@@ -13,8 +14,8 @@ o.fillchars = { eob = " " } -- remove '~' characters from the gutter
 
 -- Editor
 o.cursorline = true -- highlights the current cursor line & line number
-o.textwidth = 120 -- line wrap length
-o.colorcolumn = "120" -- editor ruler
+o.textwidth = 100 -- line wrap length
+o.colorcolumn = "100" -- editor ruler
 o.wrap = false
 o.scrolloff = 4
 o.sidescrolloff = 8
