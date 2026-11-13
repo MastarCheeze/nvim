@@ -44,4 +44,3 @@ o.undofile = true -- persistent undo across sessions
 o.clipboard = "unnamedplus" -- use system clipboard as default
 o.virtualedit = "block" -- Allow free cursor movement in visual block mode
 o.updatetime = 250 -- completion & diagnostics update frequency
-o.timeoutlen = 300 -- time to wait for mapped sequence to complete (e.g. leader keys)

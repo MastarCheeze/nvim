@@ -3,9 +3,6 @@ local map = vim.keymap.set
 -- Write buffer
 map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 
--- File explorer
-map("n", "<leader>e", "", { desc = "Show file explorer" }) -- TODO
-
 -- Window navigation
 map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Move to window below" })
@@ -28,6 +25,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight selection on yank",
   group = vim.api.nvim_create_augroup("TextYankHighlight", { clear = true }),
   callback = function()
-    vim.highlight.on_yank({ higroup = "Visual", timeout = 200 })
+    vim.highlight.on_yank({ higroup = "Search", timeout = 200 })
   end,
 })

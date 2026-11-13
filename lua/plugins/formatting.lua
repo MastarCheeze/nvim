@@ -4,9 +4,11 @@ return {
   cmd = { "ConformInfo" },
   opts = {
     format_on_save = { timeout_ms = 500 },
-    -- Some predefined formatter mappings so I don't have to edit this manually when I install a formatter
+    default_format_opts = { lsp_format = "fallback" },
+
+    -- Some predefined formatter mappings so I don't have to edit this manually when I install one
     formatters_by_ft = {
-      ----- Scripting -----
+      -- === Scripting ===
       lua = { "stylua" },
       python = { "ruff_organize_imports", "ruff_fix", "ruff_format" },
       sh = { "shfmt" },
@@ -30,7 +32,7 @@ return {
       scheme = { "racketfmt" },
       fennel = { "fnlfmt" },
 
-      ---── Compiled -----
+      -- === Compiled ===
       c = { "clang-format" }, -- alts: astyle, uncrustify
       cpp = { "clang-format" },
       cs = { "csharpier" },
@@ -49,7 +51,7 @@ return {
       odin = { "odinfmt" },
       crystal = { "crystal" },
 
-      ---── Web -----
+      -- === Web ===
       javascript = { "prettier" },
       javascriptreact = { "prettier" },
       typescript = { "prettier" },
@@ -72,14 +74,14 @@ return {
       markdown = { "prettier" }, -- alts: mdformat, rumdl
       org = { "cbfmt" },
 
-      ---── Templates -----
+      -- === Templates ===
       htmldjango = { "djlint" }, -- also covers jinja if your ft is that
       eruby = { "erb_format" }, -- alt: htmlbeautifier
       blade = { "blade-formatter" },
       templ = { "templ" },
       twig = { "twig-cs-fixer" },
 
-      ---── Config / infra -----
+      -- === Config / infra ===
       dockerfile = { "dockerfmt" },
       nix = { "nixfmt" }, -- alt: alejandra
       terraform = { "terraform_fmt" },
@@ -99,13 +101,13 @@ return {
       kcl = { "kcl" },
       kdl = { "kdlfmt" },
 
-      ---── Prose -----
+      -- === Prose ===
       tex = { "latexindent" }, -- alt: tex-fmt
       bib = { "bibtex-tidy" },
       typst = { "typstyle" }, -- alt: prettypst
       rst = { "rstfmt" },
 
-      ---── Catch-alls -----
+      -- === Catch-alls ===
       ["_"] = { "trim_whitespace" },
     },
   },

@@ -27,9 +27,7 @@ return {
     "mason-org/mason-lspconfig.nvim",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
-    opts = {
-      automatic_enable = true,
-    },
+    opts = {},
   },
 
   {
@@ -45,9 +43,12 @@ return {
   {
     "smjonas/inc-rename.nvim",
     event = { "BufReadPre", "BufNewFile" },
-    init = function()
-      vim.keymap.set("n", "grn", ":IncRename ", { desc = "Rename symbol" })
+    config = function()
+      require("inc_rename").setup({})
+
+      vim.keymap.set("n", "grn", function()
+        return ":IncRename " .. vim.fn.expand("<cword>")
+      end, { expr = true, desc = "Rename symbol" })
     end,
-    opts = {},
   },
 }

@@ -18,7 +18,8 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = { { import = "plugins" } },
-  checker = { enabled = true }, -- automatically check for plugin updates
+  -- TODO enable this back once notifications are set up
+  -- checker = { enabled = true }, -- automatically check for plugin updates
   change_detection = { notify = false },
   performance = {
     rtp = {

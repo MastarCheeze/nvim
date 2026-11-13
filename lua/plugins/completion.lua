@@ -1,17 +1,34 @@
+local function get_mini_icon(ctx)
+  if ctx.source_name == "Path" then
+    local is_unknown_type =
+      vim.tbl_contains({ "link", "socket", "fifo", "char", "block", "unknown" }, ctx.item.data.type)
+    local mini_icon, mini_hl, _ =
+      require("mini.icons").get(is_unknown_type and "os" or ctx.item.data.type, is_unknown_type and "" or ctx.label)
+    if mini_icon then
+      return mini_icon, mini_hl
+    end
+  end
+  local mini_icon, mini_hl, _ = require("mini.icons").get("lsp", ctx.kind)
+  return mini_icon, mini_hl
+end
+
 return {
   {
     "saghen/blink.cmp",
     dependencies = {
       "saghen/blink.lib",
       "rafamadriz/friendly-snippets", -- provides snippets for the snippet sourc
-      "onsails/lspkind.nvim", -- LSP kind glyphs
-      "nvim-tree/nvim-web-devicons", -- real file icons for path items
+      "echasnovski/mini.icons", -- LSP kind glyphs
     },
     event = { "InsertEnter", "CmdlineEnter" },
     build = function()
       -- build the fuzzy matcher
       require("blink.cmp").build():pwait()
     end,
+
+    ---@module 'blink.cmp'
+    ---@type blink.cmp.Config
+    ---@diagnostic disable: missing-fields
     opts = {
       keymap = { preset = "default" },
       appearance = { nerd_font_variant = "normal" },
@@ -20,35 +37,19 @@ return {
         menu = {
           draw = {
             components = {
-              -- use lspkind for kind icons and nvim-web-devicons for path icons
               kind_icon = {
                 text = function(ctx)
-                  local icon = ctx.kind_icon
-                  if vim.tbl_contains({ "Path" }, ctx.source_name) then
-                    local dev_icon, _ = require("nvim-web-devicons").get_icon(ctx.label)
-                    if dev_icon then
-                      icon = dev_icon
-                    end
-                  else
-                    icon = require("lspkind").symbol_map[ctx.kind] or ""
-                  end
-
-                  return icon .. ctx.icon_gap
+                  local icon, _ = get_mini_icon(ctx)
+                  return icon
                 end,
-
-                -- Optionally, use the highlight groups from nvim-web-devicons
-                -- You can also add the same function for `kind.highlight` if you want to
-                -- keep the highlight groups in sync with the icons.
                 highlight = function(ctx)
-                  local hl = ctx.kind_hl
-                  if vim.tbl_contains({ "Path" }, ctx.source_name) then
-                    local dev_icon, dev_hl = require("nvim-web-devicons").get_icon(ctx.label)
-                    if dev_icon then
-                      hl = dev_hl
-                    end
-                  else
-                    hl = "BlinkCmpKind" .. ctx.kind
-                  end
+                  local _, hl = get_mini_icon(ctx)
+                  return hl
+                end,
+              },
+              kind = {
+                highlight = function(ctx)
+                  local _, hl = get_mini_icon(ctx)
                   return hl
                 end,
               },
@@ -72,5 +73,6 @@ return {
         },
       },
     },
+    ---@diagnostic enable: missing-fields
   },
 }
