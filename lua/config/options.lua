@@ -43,4 +43,3 @@ o.formatoptions = "jrocql/" -- text formatting options
 o.undofile = true -- persistent undo across sessions
 o.clipboard = "unnamedplus" -- use system clipboard as default
 o.virtualedit = "block" -- Allow free cursor movement in visual block mode
-o.updatetime = 250 -- completion & diagnostics update frequency

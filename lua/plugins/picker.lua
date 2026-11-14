@@ -64,7 +64,7 @@ return {
     local builtin = require("telescope.builtin")
 
     map("n", "<leader>f", builtin.find_files, { desc = "Files" })
-    map("n", "<leader>g", builtin.live_grep, { desc = "Grep" })
-    map("n", "<leader>v", builtin.diagnostics, { desc = "Diagnostics" })
+    map("n", "<leader>u", builtin.live_grep, { desc = "Grep" })
+    map("n", "<leader>x", builtin.diagnostics, { desc = "Diagnostics" })
   end,
 }

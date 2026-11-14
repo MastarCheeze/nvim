@@ -28,3 +28,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     vim.highlight.on_yank({ higroup = "Search", timeout = 200 })
   end,
 })
+
+-- Remove search highlights after some time or on insert
+vim.cmd("packadd nohlsearch")
