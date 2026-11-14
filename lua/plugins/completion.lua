@@ -18,7 +18,7 @@ return {
     dependencies = {
       "saghen/blink.lib",
       "rafamadriz/friendly-snippets", -- provides snippets for the snippet sourc
-      "echasnovski/mini.icons", -- LSP kind glyphs
+      "nvim-mini/mini.icons", -- LSP kind glyphs
     },
     event = { "InsertEnter", "CmdlineEnter" },
     build = function()

@@ -13,10 +13,11 @@ return {
     opts = {},
   },
 
-  -- extended a/i textobjects
+  -- tab out of closing pairs
   {
-    "nvim-mini/mini.ai",
-    event = "VeryLazy",
+    "abecodes/tabout.nvim",
+    lazy = false,
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
     opts = {},
   },
 
@@ -53,33 +54,5 @@ return {
 
       vim.keymap.set("n", "gS", require("treesj").toggle, { desc = "Split/join block" })
     end,
-  },
-
-  -- multi-cursor
-  {
-    "mg979/vim-visual-multi",
-    event = "VeryLazy",
-
-    init = function()
-      vim.g.VM_default_mappings = 0
-      vim.g.VM_maps = {
-        ["Find Next"] = "<C-n>",
-        ["Add Cursor Down"] = "<M-C-Down>",
-        ["Add Cursor Up"] = "<M-C-Up>",
-        ["Switch Mode"] = "<Tab>",
-      }
-    end,
-  },
-
-  -- smooth scrolling
-  {
-    "karb94/neoscroll.nvim",
-    event = "VeryLazy",
-
-    opts = {
-      easing = "cubic",
-      duration_multiplier = 0.375,
-      hide_cursor = false,
-    },
   },
 }

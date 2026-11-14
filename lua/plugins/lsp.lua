@@ -6,8 +6,8 @@ vim.diagnostic.config({
     text = {
       [vim.diagnostic.severity.ERROR] = "󰅚",
       [vim.diagnostic.severity.WARN] = "󰀪",
-      [vim.diagnostic.severity.HINT] = "󰌶",
       [vim.diagnostic.severity.INFO] = "󰋽",
+      [vim.diagnostic.severity.HINT] = "󰌶",
     },
   },
 })
@@ -48,7 +48,9 @@ return {
 
       vim.keymap.set("n", "grn", function()
         return ":IncRename " .. vim.fn.expand("<cword>")
-      end, { expr = true, desc = "Rename symbol" })
+      end, { expr = true, desc = "Rename symbol (prefill word)" })
+
+      vim.keymap.set("n", "grN", "<cmd>IncRename ", { expr = true, desc = "Rename symbol" })
     end,
   },
 }

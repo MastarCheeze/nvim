@@ -18,7 +18,6 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = { { import = "plugins" } },
-  -- TODO enable this back once notifications are set up
   -- checker = { enabled = true }, -- automatically check for plugin updates
   change_detection = { notify = false },
   performance = {
@@ -49,4 +48,16 @@ require("lazy").setup({
       },
     },
   },
+})
+
+-- Map Esc key to quit lazy
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "lazy",
+  group = vim.api.nvim_create_augroup("LazyUserGroup", { clear = true }),
+  desc = "Quit lazy",
+  callback = function()
+    vim.keymap.set("n", "<Esc>", function()
+      vim.api.nvim_win_close(0, false)
+    end, { buffer = true, nowait = true })
+  end,
 })
