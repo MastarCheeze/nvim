@@ -13,6 +13,7 @@ map({ "n", "v" }, "<leader>d", '"pd', { desc = "Delete to paste register" })
 map({ "n", "v" }, "<leader>p", '"pp', { desc = "Paste from paste register" })
 
 map("n", "grd", vim.diagnostic.open_float, { desc = "Show diagnostics" })
+-- TODO: Keymap for replace selected text in visual mode
 map("n", "<leader>r", [[:%s/\v]], { desc = "Find and replace" })
 map("n", "<leader>R", function()
   return [[:%s/\v]] .. vim.fn.expand("<cword>") .. "/"

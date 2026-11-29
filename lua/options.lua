@@ -45,7 +45,7 @@ o.ignorecase = true
 o.smartcase = true
 o.incsearch = true
 o.gdefault = true
-vim.cmd("packadd nohlsearch") -- Remove search highlights after some time or on insert
+vim.cmd.packadd("nohlsearch") -- Remove search highlights after some time or on insert
 
 -- Editing
 o.mouse = "a"
@@ -54,3 +54,18 @@ o.formatoptions = "jrocql/" -- text formatting options
 o.undofile = true -- persistent undo across sessions
 o.clipboard = "unnamedplus" -- use system clipboard as default
 o.virtualedit = "block" -- Allow free cursor movement in visual block mode
+
+-- Diagnostics
+vim.diagnostic.config({
+  severity_sort = true,
+  virtual_text = { prefix = "●" },
+  -- diagnostic symbols in the gutter
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "󰅚",
+      [vim.diagnostic.severity.WARN] = "󰀪",
+      [vim.diagnostic.severity.INFO] = "󰋽",
+      [vim.diagnostic.severity.HINT] = "󰌶",
+    },
+  },
+})
