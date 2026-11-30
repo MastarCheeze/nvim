@@ -96,30 +96,50 @@ alpha.setup({
   },
 })
 
-local group = vim.api.nvim_create_augroup("AlphaWindowSplitKeymaps", { clear = true })
+local group = vim.api.nvim_create_augroup("AlphaEvents", { clear = true })
 
--- Make split window keymaps open new buffers when alpha is focused
--- TODO: Either disable split windows, or make greeter disappear (change it into a new buffer)
--- when window is split
+-- Disable some keybinds in alpha
 vim.api.nvim_create_autocmd("User", {
+  desc = "Disable some keybinds in Alpha",
   pattern = "AlphaReady",
   group = group,
   callback = function(event)
-    local opts = { buffer = event.buf }
-    vim.keymap.set("n", "<C-w>v", "<cmd>vnew<CR>", opts)
-    vim.keymap.set("n", "<C-w>s", "<cmd>new<CR>", opts)
-    vim.keymap.set("n", "<C-w><C-v>", "<cmd>vnew<CR>", opts)
-    vim.keymap.set("n", "<C-w><C-s>", "<cmd>new<CR>", opts)
+    local function nop(modes, lhs)
+      vim.keymap.set(modes, lhs, "<NOP>", { buffer = event.buf, silent = true, nowait = true })
+    end
+
+    -- Disable scrolling
+    nop("n", "<C-u>")
+    nop("n", "<C-d>")
+    nop("n", "<ScrollWheelUp>")
+    nop("n", "<ScrollWheelDown>")
+    nop("n", "<ScrollWheelLeft>")
+    nop("n", "<ScrollWheelRight>")
+    nop("n", "<S-ScrollWheelUp>")
+    nop("n", "<S-ScrollWheelDown>")
+    nop("n", "<C-ScrollWheelUp>")
+    nop("n", "<C-ScrollWheelDown>")
+
+    -- Disable window keymaps
+    nop("n", "<C-w>d")
+    nop("n", "<C-w><C-d>")
+    nop("n", "<C-w>v")
+    nop("n", "<C-w><C-v>")
+    nop("n", "<C-w>s")
+    nop("n", "<C-w><C-s>")
+    nop("n", "<C-w>x")
+    nop("n", "<C-w><C-x>")
   end,
 })
 
 -- Hotfix to center alpha window when new split windows are created
 vim.api.nvim_create_autocmd({ "WinResized", "WinEnter", "WinLeave" }, {
+  desc = "Center Alpha on window resize",
   group = group,
   callback = function()
     for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
       local buf = vim.api.nvim_win_get_buf(win)
-      if vim.api.nvim_get_option_value("filetype", { buf = buf }) == "alpha" then
+      if vim.bo[buf].filetype == "alpha" then
         vim.api.nvim_win_call(win, function()
           vim.cmd("normal! 0gg")
         end)
