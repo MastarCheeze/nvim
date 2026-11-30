@@ -14,7 +14,7 @@ require("nvim-tree").setup({
     signcolumn = "no",
   },
   renderer = {
-    root_folder_label = false,
+    -- root_folder_label = false,
     highlight_git = "name",
     special_files = {},
     decorators = { "Modified", "Diagnostics", "Git", "Copied", "Cut" },
@@ -94,7 +94,7 @@ require("nvim-tree").setup({
     map("n", "}", api.node.navigate.sibling.next, "Next sibling")
     map("n", "{", api.node.navigate.sibling.prev, "Previous sibling")
     map("n", "<BS>", api.node.navigate.parent, "Parent directory")
-    -- map("n", "<C-]>", api.tree.change_root_to_node, "Change directory")
+    map("n", "<C-]>", api.tree.change_root_to_node, "Change directory")
     map("n", "E", api.tree.expand_all, "Expand all")
     map("n", "W", api.tree.collapse_all, "Collapse All")
     -- map("n", "H", api.filter.dotfiles.toggle, "Filter dotfiles")
@@ -135,3 +135,5 @@ map("n", "<leader>e", function()
   api.tree.toggle({ focus = false })
 end, { desc = "Toggle explorer" })
 map("n", "<leader>E", api.tree.focus, { desc = "Focus explorer" })
+
+-- TODO: Change pick window color

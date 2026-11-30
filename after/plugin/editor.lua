@@ -75,7 +75,7 @@ require("todo-comments").setup({
     FIX = { color = c["re"], alt = { "BUG", "ISSUE" } },
   },
 })
-map("n", "<leader>T", "<cmd>TodoTelescope<CR>", { desc = "Todos" })
+map("n", "<leader>t", "<cmd>TodoTelescope<CR>", { desc = "Todos" })
 
 -- === Editing ===
 require("nvim-surround").setup()

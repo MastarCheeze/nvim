@@ -1,5 +1,8 @@
 local o = vim.opt
--- TODO: make K vim.buf.hover have proper padding
+-- TODO: make popup menus (Pmenu) have proper padding
+-- Documentation, vim.ui.select, vim.buf.hover (K) and telescope should have rounded border and have bg color same
+-- as editor bg
+-- But completion shuold stay as is, bg-2 and no border
 
 -- UI
 o.confirm = true -- ask to save unsaved buffers before quitting
@@ -13,8 +16,8 @@ o.fillchars:append({
   vertleft = "┫",
   vertright = "┣",
   verthoriz = "╋",
-})
-o.winborder = "none"
+}) -- Thicker window borders
+o.winborder = "none" -- Floating window border
 
 -- Gutter
 o.number = true

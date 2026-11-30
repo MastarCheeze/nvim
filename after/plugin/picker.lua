@@ -82,5 +82,6 @@ map("n", "<leader>f", builtin.find_files, { desc = "Files" })
 map("n", "<leader>o", builtin.oldfiles, { desc = "Recent Files" })
 map("n", "<leader>u", builtin.live_grep, { desc = "Grep" })
 map("n", "<leader>x", builtin.diagnostics, { desc = "Diagnostics" })
+map("n", "<leader>g", builtin.git_status, { desc = "Git status" }) -- TODO: Tweak color formatting
 
 telescope.load_extension("ui-select")
