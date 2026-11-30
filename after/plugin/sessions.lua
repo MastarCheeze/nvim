@@ -11,17 +11,5 @@ vim.api.nvim_create_autocmd("User", {
   callback = function()
     -- Close explorer before saving
     vim.cmd("silent! NvimTreeClose")
-    -- Trigger bufferline to save state
-    vim.api.nvim_exec_autocmds("User", { pattern = "SessionSavePre" })
-    -- Trigger scope.nvim to save state
-    vim.cmd("ScopeSave")
-  end,
-})
-
-vim.api.nvim_create_autocmd("User", {
-  pattern = "PersistenceLoadPost",
-  group = group,
-  callback = function()
-    vim.cmd("ScopeLoadState")
   end,
 })

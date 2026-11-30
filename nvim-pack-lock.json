@@ -8,10 +8,6 @@
       "rev": "6b546dbdc0c01c19dcf9a2af5f637eb4c8f88c81",
       "src": "https://github.com/arborist-ts/arborist.nvim"
     },
-    "barbar.nvim": {
-      "rev": "337ecfadb8bf005050990bf2f624dc4fc828dabd",
-      "src": "https://github.com/romgrk/barbar.nvim"
-    },
     "blink.cmp": {
       "rev": "05fec02922375f9a1e43df377105ef2bcb644f35",
       "src": "https://github.com/saghen/blink.cmp"
@@ -111,10 +107,6 @@
     "satellite.nvim": {
       "rev": "fc48d8b7644a9636922690287568ef998eacad93",
       "src": "https://github.com/lewis6991/satellite.nvim"
-    },
-    "scope.nvim": {
-      "rev": "d7b7e315975dee119248b818ed6785180b27c1f0",
-      "src": "https://github.com/tiagovla/scope.nvim"
     },
     "tabout.nvim": {
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",
