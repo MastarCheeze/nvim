@@ -6,6 +6,20 @@ vim.pack.add({
   "https://github.com/folke/lazydev.nvim",
 })
 
+vim.diagnostic.config({
+  severity_sort = true,
+  virtual_text = { prefix = "●" },
+  -- diagnostic symbols in the gutter
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "󰅚",
+      [vim.diagnostic.severity.WARN] = "󰀪",
+      [vim.diagnostic.severity.INFO] = "󰋽",
+      [vim.diagnostic.severity.HINT] = "󰌶",
+    },
+  },
+})
+
 require("mason").setup()
 require("lazydev").setup({
   library = {
