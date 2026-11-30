@@ -7,10 +7,10 @@ vim.pack.add({
 })
 
 require("mason").setup()
-require("mason-lspconfig").setup()
-require("arborist").setup()
 require("lazydev").setup({
   library = {
     { path = "${3rd}/luv/library", words = { "vim%.uv", "vim%.async" } },
   },
 })
+require("mason-lspconfig").setup()
+require("arborist").setup()
