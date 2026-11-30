@@ -1,9 +1,12 @@
 vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
   "https://github.com/nvim-telescope/telescope.nvim",
+  "https://github.com/nvim-telescope/telescope-ui-select.nvim",
 })
 
-require("telescope").setup({
+local telescope = require("telescope")
+
+telescope.setup({
   defaults = {
     -- Behaviour
     scroll_strategy = "limit",
@@ -59,6 +62,18 @@ require("telescope").setup({
       prompt_title = "Recent Files",
     },
   },
+
+  -- Extensions
+  extensions = {
+    ["ui-select"] = {
+      require("telescope.themes").get_dropdown({
+        layout_config = {
+          height = 8,
+        },
+        borderchars = { " ", " ", " ", " ", " ", " ", " ", " " },
+      }),
+    },
+  },
 })
 
 local map = vim.keymap.set
@@ -67,3 +82,5 @@ map("n", "<leader>f", builtin.find_files, { desc = "Files" })
 map("n", "<leader>o", builtin.oldfiles, { desc = "Recent Files" })
 map("n", "<leader>u", builtin.live_grep, { desc = "Grep" })
 map("n", "<leader>x", builtin.diagnostics, { desc = "Diagnostics" })
+
+telescope.load_extension("ui-select")
