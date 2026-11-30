@@ -1,7 +1,6 @@
 vim.pack.add({
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
   "https://github.com/folke/todo-comments.nvim",
-  "https://github.com/chrisgrieser/nvim-spider", -- Improved `w`, `e`, `b` movements (e.g. camelcase movement)
   "https://github.com/kylechui/nvim-surround", -- Add/change/delete surrounding delimiters
   "https://github.com/windwp/nvim-autopairs", -- Automatically insert closing pairs
   "https://github.com/windwp/nvim-ts-autotag", -- Automatically insert closing tags (html, xml, ...)
@@ -9,6 +8,8 @@ vim.pack.add({
   "https://github.com/Wansmer/treesj", -- Split and join lists
   "https://github.com/smjonas/inc-rename.nvim", -- Live preview on lsp rename code action
 })
+
+local map = vim.keymap.set
 
 -- === Treesitter textobjects ===
 vim.g.no_plugin_maps = true
@@ -25,19 +26,19 @@ require("nvim-treesitter-textobjects").setup({
 })
 
 local function textobject(keymap, querystring, keymap_opts)
-  vim.keymap.set({ "x", "o" }, keymap, function()
+  map({ "x", "o" }, keymap, function()
     require("nvim-treesitter-textobjects.select").select_textobject(querystring, "textobjects")
   end, keymap_opts)
 end
 
 local function goto_next(keymap, querystring, keymap_opts)
-  vim.keymap.set({ "n", "x", "o" }, keymap, function()
+  map({ "n", "x", "o" }, keymap, function()
     require("nvim-treesitter-textobjects.move").goto_next_start(querystring, "textobjects")
   end, keymap_opts)
 end
 
 local function goto_previous(keymap, querystring, keymap_opts)
-  vim.keymap.set({ "n", "x", "o" }, keymap, function()
+  map({ "n", "x", "o" }, keymap, function()
     require("nvim-treesitter-textobjects.move").goto_previous_start(querystring, "textobjects")
   end, keymap_opts)
 end
@@ -74,17 +75,9 @@ require("todo-comments").setup({
     FIX = { color = c["re"], alt = { "BUG", "ISSUE" } },
   },
 })
-vim.keymap.set("n", "<leader>T", "<cmd>TodoTelescope<CR>", { desc = "Todos" })
+map("n", "<leader>T", "<cmd>TodoTelescope<CR>", { desc = "Todos" })
 
 -- === Editing ===
-local map = vim.keymap.set
-
-require("spider").setup()
-map({ "n", "o", "x" }, "w", "<cmd>lua require('spider').motion('w')<CR>")
-map({ "n", "o", "x" }, "e", "<cmd>lua require('spider').motion('e')<CR>")
-map({ "n", "o", "x" }, "b", "<cmd>lua require('spider').motion('b')<CR>")
-map({ "n", "o", "x" }, "ge", "<cmd>lua require('spider').motion('ge')<CR>")
-
 require("nvim-surround").setup()
 
 require("nvim-autopairs").setup()

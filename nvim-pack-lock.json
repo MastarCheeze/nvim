@@ -72,10 +72,6 @@
       "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
-    "nvim-spider": {
-      "rev": "38f74f733734566bec3b23a9dcf968a5a5559cd6",
-      "src": "https://github.com/chrisgrieser/nvim-spider"
-    },
     "nvim-surround": {
       "rev": "8b47db616ef658b8fc27e61db2896aa2f40134de",
       "src": "https://github.com/kylechui/nvim-surround"
