@@ -1,28 +1,32 @@
 local map = vim.keymap.set
 
+-- === Editor ===
 map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" }) -- can't live without this
-
--- === Editing ===
 map("n", "<leader>a", "ggVG", { desc = "Select all" })
 
 -- Stay in visual mode when indenting
-map("v", "<", "<gv")
-map("v", ">", ">gv")
+map("x", "<", "<gv")
+map("x", ">", ">gv")
 
-map({ "n", "v" }, "<leader>d", '"pd', { desc = "Delete to paste register" })
-map({ "n", "v" }, "<leader>p", '"pp', { desc = "Paste from paste register" })
+map({ "n", "x" }, "<leader>d", '"pd', { desc = "Delete to paste register" })
+map({ "n", "x" }, "<leader>p", '"pp', { desc = "Paste from paste register" })
+
+map("n", "<leader>r", [[:%s/\v]], { desc = "Find and replace" })
+map("x", "<leader>r", function()
+  local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })
+  local text = table.concat(lines, "\n")
+
+  -- Escape special regex/substitute characters
+  local escaped = vim.fn.escape(text, [[\/.*$^~[]])
+  escaped = escaped:gsub("\n", [[\n]])
+
+  return [[:<C-u>%s/\V]] .. escaped .. "/"
+end, { expr = true, desc = "Find and replace selection" })
 
 map("n", "grd", vim.diagnostic.open_float, { desc = "Show diagnostics" })
--- TODO: Keymap for replace selected text in visual mode
-map("n", "<leader>r", [[:%s/\v]], { desc = "Find and replace" })
-map("n", "<leader>R", function()
-  return [[:%s/\v]] .. vim.fn.expand("<cword>") .. "/"
-end, { expr = true, desc = "Find and replace word under cursor" })
-
--- TODO: relocate keymaps (see opencode chat)
 
 -- === Visual ===
--- Keep cursor centered
+-- Keep cursor centered on half page jumps
 map("n", "<C-d>", "<C-d>zz")
 map("n", "<C-u>", "<C-u>zz")
 
@@ -38,10 +42,6 @@ map("n", "<C-w>d", function()
   -- Respect explorer panel when closing windows
   if vim.bo.filetype == "NvimTree" then
     vim.cmd("close")
-    return
-  end
-
-  if vim.bo.filetype == "alpha" then
     return
   end
 

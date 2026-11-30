@@ -19,7 +19,6 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     vim.cmd("wincmd L")
   end,
-  -- FIX: Help pages close instantly
 })
 
 -- === Show absolute line numbers in insert mode ===

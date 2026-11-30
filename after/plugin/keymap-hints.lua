@@ -12,6 +12,6 @@ require("which-key").setup({
   },
 })
 
-vim.keymap.set({ "n", "i", "v" }, "<C-S-/>", function()
+vim.keymap.set({ "n", "i", "x" }, "<C-S-/>", function()
   require("which-key").show({ global = false })
 end, { desc = "Show buffer local keymaps (which-key)" })

@@ -116,8 +116,6 @@ require("nvim-tree").setup({
     map("n", "g?", api.tree.toggle_help, "Help")
 
     -- Remove window keymaps
-    nop("n", "<C-w>d")
-    nop("n", "<C-w><C-d>")
     nop("n", "<C-w>v")
     nop("n", "<C-w><C-v>")
     nop("n", "<C-w>s")
@@ -129,14 +127,11 @@ require("nvim-tree").setup({
   ui = { confirm = { default_yes = true } },
 })
 
--- Toggle keymap
+local map = vim.keymap.set
+
+-- Open/close keymaps
 local api = require("nvim-tree.api")
-local function toggle_explorer()
-  if api.tree.is_tree_buf(vim.api.nvim_get_current_buf()) then
-    api.tree.close()
-  else
-    api.tree.open()
-  end
-end
-vim.keymap.set("n", "<leader>e", toggle_explorer, { desc = "Toggle explorer" })
--- FIX: <C-W>x mustn't affect explorer
+map("n", "<leader>e", function()
+  api.tree.toggle({ focus = false })
+end, { desc = "Toggle explorer" })
+map("n", "<leader>E", api.tree.focus, { desc = "Focus explorer" })
