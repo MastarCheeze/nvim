@@ -80,7 +80,7 @@ require("nvim-tree").setup({
 
     local map = vim.keymap.set
     local function opts(desc)
-      return { desc = "Explorer: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+      return { desc = "Explorer: " .. desc, buffer = bufnr, silent = true, nowait = true }
     end
 
     -- Navigation
@@ -111,7 +111,7 @@ require("nvim-tree").setup({
     map("n", "g?", api.tree.toggle_help, opts("Help"))
 
     -- Remove window splitting keymaps
-    local nop_opts = { buffer = bufnr, noremap = true, silent = true, nowait = true }
+    local nop_opts = { buffer = bufnr, silent = true, nowait = true }
     map("n", "<C-w>v", "<NOP>", nop_opts)
     map("n", "<C-w><C-v>", "<NOP>", nop_opts)
     map("n", "<C-w>s", "<NOP>", nop_opts)

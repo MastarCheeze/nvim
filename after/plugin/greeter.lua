@@ -44,7 +44,7 @@ local function button(icon, label, sc, on_press)
       cursor = button_width - 1,
       hl = { { "AlphaButtonIcon", 0, 1 }, { "AlphaButton", 1, -1 } },
       hl_shortcut = "AlphaButtonShortcut",
-      keymap = { "n", sc, on_press, { noremap = true, nowait = true, desc = label } },
+      keymap = { "n", sc, on_press, { nowait = true, desc = label } },
     },
   }
 end
