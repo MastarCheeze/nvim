@@ -2,4 +2,6 @@
 
 My personal Neovim setup.
 
-![](nice-screenshot.png)
+![Start page](screenshots/greeter.jpg)
+
+![Editor](screenshots/editor.jpg)
