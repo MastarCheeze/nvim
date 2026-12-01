@@ -90,6 +90,17 @@ require("lualine").setup({
         end,
       },
       "lsp_status",
+      {
+        function()
+          return "󰉥 "
+        end,
+        cond = function()
+          return vim.g.disable_autoformat or vim.b.disable_autoformat
+        end,
+        on_click = function()
+          vim.cmd("FormatEnable")
+        end,
+      },
     },
     lualine_y = {
       {
