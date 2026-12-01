@@ -45,6 +45,10 @@ map("n", "<C-w>d", function()
     return
   end
 
+  if vim.bo.filetype == "alpha" then
+    return
+  end
+
   local wins = vim.tbl_filter(function(win)
     return vim.api.nvim_win_get_config(win).relative == ""
       and vim.bo[vim.api.nvim_win_get_buf(win)].filetype ~= "NvimTree"

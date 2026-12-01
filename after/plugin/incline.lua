@@ -21,6 +21,9 @@ require("incline").setup({
       " ",
     }
   end,
+  ignore = {
+    filetypes = { "NvimTree", "alpha" },
+  },
 })
 
 -- === Colors ===
@@ -31,3 +34,8 @@ end
 
 hl("InclineNormal", { bg = c["ui"] })
 hl("InclineNormalNC", { fg = c["tx-2"], bg = c["ui"] })
+
+-- FUTURE: Restoring sessions doesn't update incline
+-- Closing windows will also display incline on greeter
+-- This will probably solve these when it gets merged
+-- https://github.com/b0o/incline.nvim/pull/96

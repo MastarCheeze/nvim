@@ -121,8 +121,6 @@ vim.api.nvim_create_autocmd("User", {
     nop("n", "<C-ScrollWheelDown>")
 
     -- Disable window keymaps
-    nop("n", "<C-w>d")
-    nop("n", "<C-w><C-d>")
     nop("n", "<C-w>v")
     nop("n", "<C-w><C-v>")
     nop("n", "<C-w>s")
