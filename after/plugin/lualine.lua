@@ -1,6 +1,20 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 
-local c = _G.lualine_theme
+local c = require("flexoki.palette").palette()
+local hl = {
+  LuaLineNormal = { fg = c["bg"], bg = c["bl"], gui = "bold" },
+  LuaLineInsert = { fg = c["bg"], bg = c["gr"], gui = "bold" },
+  LuaLineVisual = { fg = c["bg"], bg = c["pu"], gui = "bold" },
+  LuaLineReplace = { fg = c["bg"], bg = c["re"], gui = "bold" },
+  LuaLineCommand = { fg = c["bg"], bg = c["or"], gui = "bold" },
+  LuaLineBranch = { fg = c["tx"] },
+  LuaLineSurfaceSecondary = { fg = c["tx-2"], bg = c["ui"] },
+  LuaLineSurfaceTertiary = { fg = c["tx-2"], bg = c["bg-2"] },
+  LuaLineDiffAdd = { fg = c["gr"] },
+  LuaLineDiffChange = { fg = c["or"] },
+  LuaLineDiffDelete = { fg = c["re"] },
+}
+
 require("lualine").setup({
   options = {
     globalstatus = true,
@@ -8,14 +22,14 @@ require("lualine").setup({
     component_separators = "",
     theme = {
       normal = {
-        a = c.LuaLineNormal,
-        b = c.LuaLineSurfaceSecondary,
-        c = c.LuaLineSurfaceTertiary,
+        a = hl.LuaLineNormal,
+        b = hl.LuaLineSurfaceSecondary,
+        c = hl.LuaLineSurfaceTertiary,
       },
-      insert = { a = c.LuaLineInsert },
-      visual = { a = c.LuaLineVisual },
-      replace = { a = c.LuaLineReplace },
-      command = { a = c.LuaLineCommand },
+      insert = { a = hl.LuaLineInsert },
+      visual = { a = hl.LuaLineVisual },
+      replace = { a = hl.LuaLineReplace },
+      command = { a = hl.LuaLineCommand },
     },
   },
 
@@ -24,14 +38,14 @@ require("lualine").setup({
       {
         "branch",
         icon = "󰘬",
-        color = c.LuaLineBranch,
+        color = hl.LuaLineBranch,
       },
       {
         "diff",
         diff_color = {
-          added = c.LuaLineDiffAdd,
-          modified = c.LuaLineDiffChange,
-          removed = c.LuaLineDiffDelete,
+          added = hl.LuaLineDiffAdd,
+          modified = hl.LuaLineDiffChange,
+          removed = hl.LuaLineDiffDelete,
         },
       },
       "diagnostics",

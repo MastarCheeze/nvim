@@ -85,3 +85,20 @@ map("n", "<leader>x", builtin.diagnostics, { desc = "Diagnostics" })
 map("n", "<leader>g", builtin.git_status, { desc = "Git status" })
 
 telescope.load_extension("ui-select")
+
+-- === Colors ===
+local c = require("flexoki.palette").palette()
+local function hl(name, val)
+  vim.api.nvim_set_hl(0, name, val)
+end
+
+hl("TelescopeNormal", { link = "NormalFloat" })
+hl("TelescopeBorder", { link = "FloatBorder" })
+hl("TelescopeTitle", { link = "FloatTitle" })
+hl("TelescopeSelection", { bg = c["ui"] })
+hl("TelescopeSelectionCaret", { fg = c["ui-3"], bg = c["ui"] })
+hl("TelescopeMatching", { fg = c["tx-2"] })
+hl("TelescopeResultsDiffAdd", { fg = c["gr"] })
+hl("TelescopeResultsDiffChange", { fg = c["or"] })
+hl("TelescopeResultsDiffDelete", { fg = c["re"] })
+hl("TelescopeResultsDiffUntracked", { fg = c["tx-3"] })

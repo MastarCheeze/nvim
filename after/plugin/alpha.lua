@@ -147,3 +147,16 @@ vim.api.nvim_create_autocmd({ "WinResized", "WinEnter", "WinLeave" }, {
     end
   end,
 })
+
+-- === Colors ===
+local c = require("flexoki.palette").palette()
+local function hl(name, val)
+  vim.api.nvim_set_hl(0, name, val)
+end
+
+hl("AlphaHeader1", { fg = c["bl"] })
+hl("AlphaHeader2", { fg = c["gr"] })
+hl("AlphaHeaderVersion", { fg = c["tx-3"] })
+hl("AlphaButton", { fg = c["tx-2"] })
+hl("AlphaButtonIcon", { link = "AlphaButton" })
+hl("AlphaButtonShortcut", { fg = c["tx-3"] })

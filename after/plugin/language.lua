@@ -28,3 +28,16 @@ require("lazydev").setup({
 })
 require("mason-lspconfig").setup()
 require("arborist").setup()
+
+-- === Colors ===
+local c = require("flexoki.palette").palette()
+local function hl(name, val)
+  vim.api.nvim_set_hl(0, name, val)
+end
+
+hl("DiagnosticUnderlineError", { undercurl = true, sp = c["re"] })
+hl("DiagnosticUnderlineWarn", { undercurl = true, sp = c["ye"] })
+hl("DiagnosticUnderlineInfo", { underline = true, sp = c["cy"] })
+hl("DiagnosticUnderlineHint", { underline = true, sp = c["bl"] })
+hl("DiagnosticUnderlineOk", { underline = true, sp = c["gr"] })
+hl("DiagnosticDeprecated", { strikethrough = true, sp = c["re"] })

@@ -136,4 +136,29 @@ map("n", "<leader>e", function()
 end, { desc = "Toggle explorer" })
 map("n", "<leader>E", api.tree.focus, { desc = "Focus explorer" })
 
+-- === Colors ===
+local c = require("flexoki.palette").palette()
+local function hl(name, val)
+  vim.api.nvim_set_hl(0, name, val)
+end
+
+hl("NvimTreeNormal", { link = "Normal" })
+hl("NvimTreeNormalNC", { link = "NvimTreeNormal" })
+hl("NvimTreeEndOfBuffer", { link = "NvimTreeNormal" })
+hl("NvimTreeCursorLine", { link = "CursorLine" })
+hl("NvimTreeRootFolder", { fg = c["bl"], bold = true })
+hl("NvimTreeFolderName", { link = "NvimTreeNormal" })
+hl("NvimTreeOpenedFolderName", { link = "NvimTreeNormal" })
+hl("NvimTreeFileIcon", { fg = c["tx-2"] })
+hl("NvimTreeFolderIcon", { link = "NvimTreeFileIcon" })
+hl("NvimTreeFolderArrowOpen", { fg = c["tx-3"] })
+hl("NvimTreeFolderArrowClosed", { link = "NvimTreeFolderArrowOpen" })
+hl("NvimTreeModifiedIcon", { link = "NvimTreeNormal" })
+hl("NvimTreeIndentMarker", { link = "IblIndent" })
+hl("NvimTreeGitNewIcon", { fg = "#A0AF54" }) -- green-300
+hl("NvimTreeGitStagedIcon", { link = "NvimTreeGitNewIcon" })
+hl("NvimTreeGitDirtyIcon", { fg = "#EC8B49" }) -- orange-300
+hl("NvimTreeGitDeletedIcon", { fg = c["re"] })
+hl("NvimTreeGitMergeIcon", { fg = c["re"], bold = true })
+
 -- TODO: Change pick window color

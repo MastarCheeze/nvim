@@ -75,3 +75,33 @@ vim.api.nvim_create_autocmd("PackChanged", {
     cmp.build():pwait() ---@diagnostic disable-line: undefined-field
   end,
 })
+
+-- === Colors ===
+local c = require("flexoki.palette").palette()
+local function hl(name, val)
+  vim.api.nvim_set_hl(0, name, val)
+end
+
+hl("BlinkCmpKindField", { fg = c["bl"] })
+hl("BlinkCmpKindProperty", { fg = c["bl"] })
+hl("BlinkCmpKindVariable", { fg = c["bl"] })
+hl("BlinkCmpKindFunction", { fg = c["pu"] })
+hl("BlinkCmpKindMethod", { fg = c["pu"] })
+hl("BlinkCmpKindKeyword", { fg = c["ma"] })
+hl("BlinkCmpKindClass", { fg = c["ye"] })
+hl("BlinkCmpKindInterface", { fg = c["ye"] })
+hl("BlinkCmpKindModule", { fg = c["ye"] })
+hl("BlinkCmpKindUnit", { fg = c["gr"] })
+hl("BlinkCmpKindValue", { fg = c["or"] })
+hl("BlinkCmpKindEnum", { fg = c["ye"] })
+hl("BlinkCmpKindSnippet", { fg = c["gr"] })
+hl("BlinkCmpKindColor", { fg = c["re"] })
+hl("BlinkCmpKindFile", { fg = c["ui-3"] })
+hl("BlinkCmpKindReference", { fg = c["cy"] })
+hl("BlinkCmpKindFolder", { fg = c["ye"] })
+hl("BlinkCmpKindEnumMember", { fg = c["bl"] })
+hl("BlinkCmpKindConstant", { fg = c["or"] })
+hl("BlinkCmpKindStruct", { fg = c["ye"] })
+hl("BlinkCmpKindEvent", { fg = c["ye"] })
+hl("BlinkCmpKindOperator", { fg = c["cy"] })
+hl("BlinkCmpKindTypeParameter", { fg = c["ye"] })

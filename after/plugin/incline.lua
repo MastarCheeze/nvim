@@ -22,3 +22,12 @@ require("incline").setup({
     }
   end,
 })
+
+-- === Colors ===
+local c = require("flexoki.palette").palette()
+local function hl(name, val)
+  vim.api.nvim_set_hl(0, name, val)
+end
+
+hl("InclineNormal", { bg = c["ui"] })
+hl("InclineNormalNC", { fg = c["tx-2"], bg = c["ui"] })
