@@ -10,6 +10,8 @@ local hl = {
   LuaLineBranch = { fg = c["tx"] },
   LuaLineSurfaceSecondary = { fg = c["tx-2"], bg = c["ui"] },
   LuaLineSurfaceTertiary = { fg = c["tx-2"], bg = c["bg-2"] },
+  LuaLineTabActive = { fg = c["tx"], bg = c["ui-3"] },
+  LuaLineTabInactive = { fg = c["tx-2"] },
   LuaLineDiffAdd = { fg = c["gr"] },
   LuaLineDiffChange = { fg = c["or"] },
   LuaLineDiffDelete = { fg = c["re"] },
@@ -90,7 +92,18 @@ require("lualine").setup({
       "lsp_status",
     },
     lualine_y = {
-      "tabs",
+      {
+        "tabs",
+        show_modified_status = false,
+        cond = function()
+          return #vim.api.nvim_list_tabpages() > 1
+        end,
+        component_separators = { left = "", right = "" },
+        tabs_color = {
+          active = hl.LuaLineTabActive,
+          inactive = hl.LuaLineTabInactive,
+        },
+      },
     },
     lualine_z = {
       "location",
