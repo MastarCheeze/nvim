@@ -91,6 +91,11 @@ require("flexoki").setup({
     TelescopeTitle = { link = "FloatTitle" },
     TelescopeSelection = { bg = c["ui"] },
     TelescopeSelectionCaret = { fg = c["re"], bg = c["ui"] },
+    TelescopeMatching = { fg = c["tx-2"] },
+    TelescopeResultsDiffAdd = { fg = c["gr"] },
+    TelescopeResultsDiffChange = { fg = c["or"] },
+    TelescopeResultsDiffDelete = { fg = c["re"] },
+    TelescopeResultsDiffUntracked = { fg = c["tx-3"] },
 
     -- === Satellite ===
     SatelliteBar = { bg = c["tx-3"] },

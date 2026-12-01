@@ -2,7 +2,7 @@ vim.pack.add({ "https://github.com/folke/which-key.nvim" })
 
 require("which-key").setup({
   preset = "helix",
-  delay = 1500,
+  delay = 1000,
   win = {
     border = "none",
     padding = { 1, 2 },
