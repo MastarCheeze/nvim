@@ -61,10 +61,8 @@ require("lualine").setup({
           readonly = " ",
         },
         fmt = function(s)
-          if vim.bo.filetype == "NvimTree" then
+          if vim.bo.filetype == "NvimTree" or vim.bo.filetype == "alpha" then
             return vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
-          elseif vim.bo.filetype == "alpha" then
-            return
           end
           return s
         end,
