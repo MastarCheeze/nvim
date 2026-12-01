@@ -108,6 +108,10 @@ require("flexoki").setup({
     AlphaButtonIcon = { link = "AlphaButton" },
     AlphaButtonShortcut = { fg = c["tx-3"] },
 
+    -- === Incline ===
+    InclineNormal = { bg = c["ui"] },
+    InclineNormalNC = { fg = c["tx-2"], bg = c["ui"] },
+
     -- === Barbar ===
     BufferCurrent = { fg = c["tx"], bg = c["bg"] },
     BufferCurrentSign = { fg = c["ui-2"], bg = c["bg"] },

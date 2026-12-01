@@ -1,6 +1,5 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 -- TODO: Tab number indicators
--- TODO: windowline with buffer name only
 
 local c = _G.lualine_theme
 require("lualine").setup({
