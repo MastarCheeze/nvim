@@ -71,7 +71,7 @@ local buttons = {
       end
     end),
     { type = "padding", val = 1 },
-    button("", "Manage LSPs & tools", "m", function()
+    button("", "Manage LSPs & tools", "l", function()
       vim.cmd("Mason")
     end),
     button("󰏗", "Manage plugins", "p", function()
