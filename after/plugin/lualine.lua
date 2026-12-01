@@ -1,5 +1,4 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
--- TODO: Tab number indicators
 
 local c = _G.lualine_theme
 require("lualine").setup({
@@ -74,9 +73,13 @@ require("lualine").setup({
           return vim.bo.filetype ~= "NvimTree" and vim.bo.filetype ~= "alpha"
         end,
       },
+      "lsp_status",
     },
     lualine_y = {
-      "lsp_status",
+      "tabs",
+    },
+    lualine_z = {
+      "location",
     },
   },
 })

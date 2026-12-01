@@ -18,6 +18,7 @@ o.fillchars:append({
   verthoriz = "╋",
 }) -- Thicker window borders
 o.winborder = "none" -- Floating window border
+o.showtabline = 0
 
 -- Gutter
 o.number = true
