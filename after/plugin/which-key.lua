@@ -2,9 +2,9 @@ vim.pack.add({ "https://github.com/folke/which-key.nvim" })
 
 require("which-key").setup({
   preset = "helix",
-  delay = 1000,
+  delay = 500,
   win = {
-    border = "none",
+    border = "rounded",
     padding = { 1, 2 },
   },
   icons = {

@@ -18,10 +18,11 @@ vim.keymap.set("n", "<leader>t", "<cmd>TodoTelescope<CR>", { desc = "Todos" })
 
 -- Fix highlight color of cursorline for todo comments telescope picker
 local keywords = { "TODO", "FUTURE", "FIX" }
-local todo_ns = vim.api.nvim_create_namespace("TelescopeTodo")
+local winhl = {}
 for _, keyword in ipairs(keywords) do
-  vim.api.nvim_set_hl(todo_ns, "TodoBg" .. keyword, { link = "TodoFg" .. keyword })
+  table.insert(winhl, "TodoBg" .. keyword .. ":TodoFg" .. keyword)
 end
+
 vim.api.nvim_create_autocmd("User", {
   pattern = "TelescopePreviewerLoaded",
   desc = "Cursorline highlight color fix for Todo comments",
@@ -30,7 +31,9 @@ vim.api.nvim_create_autocmd("User", {
     vim.schedule(function()
       local buf = vim.api.nvim_get_current_buf()
       local picker = require("telescope.actions.state").get_current_picker(buf)
-      vim.api.nvim_win_set_hl_ns(picker.results_win, todo_ns)
+      vim.wo[picker.results_win].winhl = vim.wo[picker.results_win].winhl
+        .. ","
+        .. table.concat(winhl, ",")
     end)
   end,
 })

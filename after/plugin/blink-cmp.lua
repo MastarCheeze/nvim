@@ -23,11 +23,11 @@ end
 local cmp = require("blink.cmp")
 cmp.setup({
   ---@diagnostic disable: missing-fields
-  keymap = { preset = "default" },
   appearance = { nerd_font_variant = "normal" },
+
   completion = {
-    documentation = { auto_show = false }, -- only show the documentation popup when manually triggered
     menu = {
+      border = "rounded",
       draw = {
         components = {
           kind_icon = {
@@ -40,17 +40,20 @@ cmp.setup({
               return hl
             end,
           },
-          kind = {
-            highlight = function(ctx)
-              local _, hl = get_mini_icon(ctx)
-              return hl
-            end,
-          },
         },
       },
     },
+    documentation = {
+      window = { border = "rounded" },
+      auto_show = true,
+      auto_show_delay_ms = 500,
+    }, -- only show the documentation popup when manually triggered
   },
-  signature = { enabled = true },
+  signature = {
+    window = { border = "rounded" },
+    enabled = true,
+  },
+
   sources = {
     default = { "lsp", "path", "snippets", "buffer" },
     per_filetype = {
@@ -76,11 +79,32 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
+-- === Keymaps ===
+-- FUTURE: Override K with blink.cmp once there's support for it
+-- https://github.com/saghen/blink.cmp/issues/2086
+
+vim.keymap.set("i", "<C-s>", function()
+  cmp.show_signature_documentation()
+end)
+
 -- === Colors ===
 local c = require("flexoki.palette").palette()
 local function hl(name, val)
   vim.api.nvim_set_hl(0, name, val)
 end
+
+hl("NormalFloat", { bg = c["bg"] })
+hl("FloatBorder", { fg = c["tx-3"], bg = c["bg"] })
+hl("BlinkCmpMenu", { link = "NormalFloat" })
+hl("BlinkCmpMenuSelection", { bg = c["ui"] })
+hl("BlinkCmpMenuBorder", { link = "FloatBorder" })
+hl("BlinkCmpDoc", { link = "NormalFloat" })
+hl("BlinkCmpDocBorder", { link = "FloatBorder" })
+hl("BlinkCmpDocSeparator", { link = "FloatBorder" })
+hl("BlinkCmpSignatureHelp", { link = "NormalFloat" })
+hl("BlinkCmpSignatureHelpBorder", { link = "FloatBorder" })
+hl("BlinkCmpSignatureHelpActiveParameter", { bg = c["ui-2"] })
+hl("BlinkCmpScrollbarThumb", { bg = c["tx-3"] })
 
 hl("BlinkCmpKindField", { fg = c["bl"] })
 hl("BlinkCmpKindProperty", { fg = c["bl"] })
