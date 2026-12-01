@@ -7,6 +7,13 @@ require("nvim-tree").setup({
       close = true,
     },
   },
+  actions = {
+    open_file = {
+      window_picker = {
+        enable = false,
+      },
+    },
+  },
 
   view = {
     side = "right",
@@ -160,5 +167,3 @@ hl("NvimTreeGitStagedIcon", { link = "NvimTreeGitNewIcon" })
 hl("NvimTreeGitDirtyIcon", { fg = "#EC8B49" }) -- orange-300
 hl("NvimTreeGitDeletedIcon", { fg = c["re"] })
 hl("NvimTreeGitMergeIcon", { fg = c["re"], bold = true })
-
--- TODO: Change pick window color
