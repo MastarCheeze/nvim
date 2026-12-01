@@ -57,6 +57,19 @@ map("n", "<C-w>d", function()
   end
 end, { desc = "Close window" })
 map("n", "<C-w><C-d>", "<C-w>d", { remap = true, desc = "Close window" })
+map("n", "<C-w>x", function()
+  -- Respect explorer panel when swapping windows
+  local nvim_tree = require("nvim-tree.api")
+  local visible = nvim_tree.tree.is_visible()
+  if visible then
+    nvim_tree.tree.close()
+  end
+  vim.cmd("wincmd x")
+  if visible then
+    nvim_tree.tree.toggle({ focus = false })
+  end
+end, { desc = "Swap current window with next" })
+map("n", "<C-w><C-x>", "<C-w>x", { remap = true, desc = "Swap current window with next" })
 
 -- === Tab navigation ===
 -- map("n", "<C-t>t", "<cmd>tabnew<CR>", { desc = "New tab" })
