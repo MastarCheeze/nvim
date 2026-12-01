@@ -13,7 +13,7 @@ o.fillchars:append({
   vertright = "┣",
   verthoriz = "╋",
 }) -- Thicker window borders
-o.winborder = "rounded" -- Floating window border
+o.winborder = "solid" -- Floating window border
 o.showtabline = 0
 
 -- Gutter

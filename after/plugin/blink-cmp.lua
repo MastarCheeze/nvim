@@ -27,7 +27,7 @@ cmp.setup({
 
   completion = {
     menu = {
-      border = "rounded",
+      border = "none",
       draw = {
         components = {
           kind_icon = {
@@ -44,13 +44,13 @@ cmp.setup({
       },
     },
     documentation = {
-      window = { border = "rounded" },
+      window = { border = "solid" },
       auto_show = true,
       auto_show_delay_ms = 500,
-    }, -- only show the documentation popup when manually triggered
+    },
   },
   signature = {
-    window = { border = "rounded" },
+    window = { border = "solid" },
     enabled = true,
   },
 
@@ -84,7 +84,11 @@ vim.api.nvim_create_autocmd("PackChanged", {
 -- https://github.com/saghen/blink.cmp/issues/2086
 
 vim.keymap.set("i", "<C-s>", function()
-  cmp.show_signature_documentation()
+  if not cmp.is_signature_visible() then
+    cmp.show_signature()
+  else
+    cmp.show_signature_documentation()
+  end
 end)
 
 -- === Colors ===
@@ -93,17 +97,15 @@ local function hl(name, val)
   vim.api.nvim_set_hl(0, name, val)
 end
 
-hl("NormalFloat", { bg = c["bg"] })
-hl("FloatBorder", { fg = c["tx-3"], bg = c["bg"] })
-hl("BlinkCmpMenu", { link = "NormalFloat" })
-hl("BlinkCmpMenuSelection", { bg = c["ui"] })
+hl("BlinkCmpMenu", { fg = c["tx-2"], bg = c["ui"] })
+hl("BlinkCmpMenuSelection", { fg = c["tx"], bg = c["ui-2"] })
 hl("BlinkCmpMenuBorder", { link = "FloatBorder" })
 hl("BlinkCmpDoc", { link = "NormalFloat" })
 hl("BlinkCmpDocBorder", { link = "FloatBorder" })
 hl("BlinkCmpDocSeparator", { link = "FloatBorder" })
 hl("BlinkCmpSignatureHelp", { link = "NormalFloat" })
 hl("BlinkCmpSignatureHelpBorder", { link = "FloatBorder" })
-hl("BlinkCmpSignatureHelpActiveParameter", { bg = c["ui-2"] })
+hl("BlinkCmpSignatureHelpActiveParameter", { underline = true, sp = c["tx-2"] })
 hl("BlinkCmpScrollbarThumb", { bg = c["tx-3"] })
 
 hl("BlinkCmpKindField", { fg = c["bl"] })
