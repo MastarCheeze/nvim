@@ -116,6 +116,10 @@
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",
       "src": "https://github.com/abecodes/tabout.nvim"
     },
+    "telescope-frecency.nvim": {
+      "rev": "2f60a09c5f56fd5a6feaee5efcbf10548f61afde",
+      "src": "https://github.com/nvim-telescope/telescope-frecency.nvim"
+    },
     "telescope-ui-select.nvim": {
       "rev": "6e51d7da30bd139a6950adf2a47fda6df9fa06d2",
       "src": "https://github.com/nvim-telescope/telescope-ui-select.nvim"

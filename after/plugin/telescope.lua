@@ -1,6 +1,7 @@
 vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
   "https://github.com/nvim-telescope/telescope.nvim",
+  "https://github.com/nvim-telescope/telescope-frecency.nvim",
   "https://github.com/nvim-telescope/telescope-ui-select.nvim",
 })
 
@@ -73,18 +74,26 @@ telescope.setup({
         borderchars = { " ", " ", " ", " ", " ", " ", " ", " " },
       }),
     },
+    ["frecency"] = {
+      default_workspace = "CWD",
+      show_filter_column = false,
+      prompt_title = "Files",
+    },
   },
 })
 
 local map = vim.keymap.set
 local builtin = require("telescope.builtin")
-map("n", "<leader>f", builtin.find_files, { desc = "Files" })
-map("n", "<leader>o", builtin.oldfiles, { desc = "Recent Files" })
+map("n", "<leader>f", telescope.extensions.frecency.frecency, { desc = "Files" })
+map("n", "<leader>b", function()
+  builtin.buffers({ sort_mru = true })
+end, { desc = "Buffers" })
 map("n", "<leader>u", builtin.live_grep, { desc = "Grep" })
 map("n", "<leader>x", builtin.diagnostics, { desc = "Diagnostics" })
 map("n", "<leader>g", builtin.git_status, { desc = "Git status" })
 
 telescope.load_extension("ui-select")
+telescope.load_extension("frecency")
 
 -- === Colors ===
 local c = require("flexoki.palette").palette()
@@ -96,8 +105,9 @@ hl("TelescopeNormal", { bg = c["bg-2"] })
 hl("TelescopeBorder", { fg = c["ui-3"], bg = c["bg-2"] })
 hl("TelescopeTitle", { fg = c["bl"], bg = c["bg-2"] })
 hl("TelescopeSelection", { bg = c["ui"] })
-hl("TelescopeSelectionCaret", { fg = c["ui-3"], bg = c["ui"] })
+hl("TelescopeSelectionCaret", { fg = c["tx-3"], bg = c["ui"] })
 hl("TelescopeMatching", { fg = c["tx-2"] })
+hl("TelescopePathSeparator", { link = "TelescopeNormal" })
 hl("TelescopeResultsDiffAdd", { fg = c["gr"] })
 hl("TelescopeResultsDiffChange", { fg = c["or"] })
 hl("TelescopeResultsDiffDelete", { fg = c["re"] })

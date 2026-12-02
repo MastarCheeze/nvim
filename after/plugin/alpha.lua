@@ -55,8 +55,8 @@ local buttons = {
     button("󰈔", "New file", "n", function()
       vim.cmd("enew")
     end),
-    button("󱋡", "Recent files", "o", function()
-      require("telescope.builtin").oldfiles()
+    button("󰈞", "Search files", "f", function()
+      require("telescope").extensions.frecency.frecency()
     end),
     button("󰋚", "Restore last session", "r", function()
       local nvim_tree_api = require("nvim-tree.api")
