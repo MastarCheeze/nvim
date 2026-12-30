@@ -74,10 +74,9 @@ require("nvim-tree").setup({
     dotfiles = false,
     git_ignored = false,
     custom = {
-      "^\\.git$",
       "^\\.DS_Store$",
-      "^\\.venv$",
       "^__pycache__$",
+      "^.pytest_cache$",
       "^*\\.pyc",
     },
   },
