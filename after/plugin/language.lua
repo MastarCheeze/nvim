@@ -29,6 +29,9 @@ require("lazydev").setup({
 require("mason-lspconfig").setup()
 require("arborist").setup()
 
+-- === LSPs not installed via Mason ===
+vim.lsp.enable("dartls")
+
 -- === Colors ===
 local c = require("flexoki.palette").palette()
 local function hl(name, val)
